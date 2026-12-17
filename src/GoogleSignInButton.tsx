@@ -2,9 +2,9 @@
 
 import type { ReactNode } from "react";
 
-import { Button, buttonClassName, type ButtonSize, type ButtonVariant } from "./Button";
-import { cn } from "./cn";
-import { useGoogleSignIn } from "./auth";
+import { Button, buttonClassName, type ButtonSize, type ButtonVariant } from "./Button.js";
+import { cn } from "./cn.js";
+import { useGoogleSignIn } from "./auth.js";
 
 export type GoogleSignInButtonClassNames = {
   root?: string;

@@ -1,6 +1,6 @@
 import { forwardRef, type InputHTMLAttributes, type LabelHTMLAttributes } from "react";
 
-import { cn } from "./cn";
+import { cn } from "./cn.js";
 
 export type InputProps = InputHTMLAttributes<HTMLInputElement>;
 

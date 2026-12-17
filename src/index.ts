@@ -1,4 +1,4 @@
-export { cn, type ClassValue } from "./cn";
+export { cn, type ClassValue } from "./cn.js";
 export {
   Button,
   buttonClassName,
@@ -6,24 +6,24 @@ export {
   type ButtonStyleProps,
   type ButtonVariant,
   type ButtonSize,
-} from "./Button";
-export { Input, Label, type InputProps, type LabelProps } from "./Input";
-export { AuthDivider, type AuthDividerProps } from "./AuthDivider";
+} from "./Button.js";
+export { Input, Label, type InputProps, type LabelProps } from "./Input.js";
+export { AuthDivider, type AuthDividerProps } from "./AuthDivider.js";
 export {
   startGoogleSignIn,
   useGoogleSignIn,
   type StartGoogleSignInInput,
   type UseGoogleSignInOptions,
   type UseGoogleSignInResult,
-} from "./auth";
+} from "./auth.js";
 export {
   GoogleSignInButton,
   GoogleMark,
   type GoogleSignInButtonProps,
   type GoogleSignInButtonClassNames,
-} from "./GoogleSignInButton";
+} from "./GoogleSignInButton.js";
 export {
   AuthShell,
   type AuthShellProps,
   type AuthShellClassNames,
-} from "./AuthShell";
+} from "./AuthShell.js";

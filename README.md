@@ -126,8 +126,13 @@ All accept `className`; `Button` supports `variant` and `size`.
 
 ```bash
 npm install
+npm run build      # emits dist/ (JS + .d.ts); dist is committed for consumers
 npm run typecheck
 ```
 
-Source-distributed (`exports` points at `src/index.ts`); consumers transpile via
-Next's `transpilePackages`. No build step required.
+`exports` points at `dist/index.js` with `dist/index.d.ts` types, so consumers
+need no build step; after editing `src/`, run `npm run build` and commit `dist`.
+Consumers resolve the package as a `file:` sibling dependency; Next apps should
+set `turbopack.root` to the parent `kavi/` directory and add
+`@source "../../../kavi-ui/src";` (or `.../dist`) to Tailwind CSS so utility
+classes inside the library are generated.
