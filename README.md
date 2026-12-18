@@ -130,10 +130,13 @@ SOLUTIONS wordmark) used by every Kavi application:
 | File | Use |
 | --- | --- |
 | `source/kavi-logo-master.png` | original 2000×2000 transparent master |
+| `source/kavi-logo-horizontal-master.png` | horizontal Kavi Solutions lockup master |
+| `source/kavi-favicon-master.png` | sprout mark-only master (favicons/app icons) |
 | `kavi-logo.png` / `.webp` | full logo, light surfaces |
 | `kavi-logo-on-dark.png` / `.webp` | brightened gradient variant for dark UI |
+| `kavi-logo-horizontal.png` / `-on-dark` | horizontal lockup (main site header/footer) |
 | `kavi-mark.png` / `-on-dark` | sprout mark only |
-| `favicon-32.png`, `favicon-48.png` | browser tab icons (mark, transparent) |
+| `favicon-32.png`, `favicon-48.png`, `favicon-96.png` | browser tab icons (mark, transparent; 96px copy used as main site `app/icon.png`) |
 | `apple-touch-icon.png`, `icon-192.png`, `icon-512.png` | app icons (dark navy tile) |
 
 Regenerate after master changes: `python3 brand/build_brand_assets.py`.
@@ -163,7 +166,7 @@ Current per-website mapping (used as app icon/favicon and logo badge):
 
 | Badge | Used by |
 | --- | --- |
-| `development` | main site `kavisolutions.in` (navbar, footer, mobile menu, `icon.png`, `apple-icon.png`) |
+| `development` | kept in shared assets for Development department pages (main site icon/favicon now uses the Kavi sprout mark) |
 | `recruitment` | Career app (`/career`: Logo lockup, `icon.png`, `apple-icon.png`) |
 | `operations` | Survey app (`/survey`: headers, admin editor, `icon.png`, `apple-icon.png`) |
 | `admin` | Admin portal sign-in (`/admin`) |

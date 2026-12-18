@@ -22,9 +22,15 @@ alpha = im.getchannel("A")
 bbox = alpha.getbbox()
 full = im.crop(bbox)
 
-# Mark = sprout + arc above the KAVI wordmark (y < 930 in the 2000px master).
-mark_bbox = alpha.crop((0, 0, im.width, 930)).getbbox()
-mark = im.crop(mark_bbox)
+# Mark = sprout + arc. Prefer the dedicated high-res favicon master when
+# present (the mark-only upload used for the main site favicon).
+FAV_SRC = HERE / "source" / "kavi-favicon-master.png"
+if FAV_SRC.exists():
+    fim = Image.open(FAV_SRC).convert("RGBA")
+    mark = fim.crop(fim.getchannel("A").getbbox())
+else:
+    mark_bbox = alpha.crop((0, 0, im.width, 930)).getbbox()
+    mark = im.crop(mark_bbox)
 
 
 def with_padding(img: Image.Image, pad_ratio: float = 0.06) -> Image.Image:
@@ -98,7 +104,7 @@ icon(192, rounded=True).save(OUT / "icon-192.png", optimize=True)
 icon(512, rounded=True).save(OUT / "icon-512.png", optimize=True)
 
 # Transparent-background favicons using the mark, for browser tabs.
-for size in (32, 48):
+for size in (32, 48, 96):
     m = mark_dark_p.copy()
     m.thumbnail((int(size * 0.94), int(size * 0.94)), Image.LANCZOS)
     canvas = Image.new("RGBA", (size, size), (0, 0, 0, 0))
