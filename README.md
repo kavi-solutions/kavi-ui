@@ -143,6 +143,14 @@ app's local `Logo` component / metadata icon files. Shared apps use the
 light/dark pair (`dark:hidden` + `hidden dark:block`) so the logo stays legible
 in both themes.
 
+### Horizontal Kavi Solutions logo (main website)
+
+`source/kavi-logo-horizontal-master.png` is the horizontal mark + KAVI
+SOLUTIONS lockup; the generator emits `kavi-logo-horizontal` and
+`kavi-logo-horizontal-on-dark` (PNG + WebP). The main site uses the on-dark
+variant in the dark glass navbar and the light/dark pair in the footer and
+mobile menu. App icons remain the `development` department badge.
+
 ### Department badges
 
 `brand/departments/` contains the 9 circular Kavi department badges sliced

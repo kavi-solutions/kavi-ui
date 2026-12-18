@@ -120,4 +120,25 @@ def preview(bg, img, name):
 
 preview((248, 250, 252, 255), full_p, "preview-on-light.png")
 preview((15, 23, 42, 255), full_dark_p, "preview-on-dark.png")
+
+# Horizontal logo lockup (mark left of KAVI SOLUTIONS) - used by the main site.
+H_SRC = HERE / "source" / "kavi-logo-horizontal-master.png"
+if H_SRC.exists():
+    him = Image.open(H_SRC).convert("RGBA")
+    hbbox = him.getchannel("A").getbbox()
+    hfull = with_padding(him.crop(hbbox), 0.04)
+    hdark = with_padding(brighten_for_dark(him.crop(hbbox)), 0.04)
+    save_pair(hfull, "kavi-logo-horizontal", max_w=1400)
+    save_pair(hdark, "kavi-logo-horizontal-on-dark", max_w=1400)
+
+    def hpreview(bg, img, name):
+        base = Image.new("RGBA", (1200, 420), bg)
+        logo = img.copy()
+        logo.thumbnail((1000, 320), Image.LANCZOS)
+        base.alpha_composite(logo, ((1200 - logo.width) // 2, (420 - logo.height) // 2))
+        base.convert("RGB").save(OUT / name, quality=90)
+
+    hpreview((248, 250, 252, 255), hfull, "preview-horizontal-light.png")
+    hpreview((15, 23, 42, 255), hdark, "preview-horizontal-dark.png")
+
 print("brand assets written to", OUT)
