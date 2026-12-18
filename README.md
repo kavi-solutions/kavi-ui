@@ -122,6 +122,27 @@ All accept `className`; `Button` supports `variant` and `size`.
 4. **Behaviour**: callbacks `onStart`, `onRedirect`, `onError`; hook for custom
    UI; `icon` slot for custom marks.
 
+## Brand assets
+
+`brand/` holds the official **Kavi Solutions** logo (sprout mark + KAVI
+SOLUTIONS wordmark) used by every Kavi application:
+
+| File | Use |
+| --- | --- |
+| `source/kavi-logo-master.png` | original 2000×2000 transparent master |
+| `kavi-logo.png` / `.webp` | full logo, light surfaces |
+| `kavi-logo-on-dark.png` / `.webp` | brightened gradient variant for dark UI |
+| `kavi-mark.png` / `-on-dark` | sprout mark only |
+| `favicon-32.png`, `favicon-48.png` | browser tab icons (mark, transparent) |
+| `apple-touch-icon.png`, `icon-192.png`, `icon-512.png` | app icons (dark navy tile) |
+
+Regenerate after master changes: `python3 brand/build_brand_assets.py`.
+Never hotlink between apps: copy the files into each app's `public/brand/`
+(main `kavi-solutions` app, `career`, `survey`) and reference them from that
+app's local `Logo` component / metadata icon files. Shared apps use the
+light/dark pair (`dark:hidden` + `hidden dark:block`) so the logo stays legible
+in both themes.
+
 ## Development
 
 ```bash
