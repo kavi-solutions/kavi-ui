@@ -103,13 +103,23 @@ icon(180, rounded=True).save(OUT / "apple-touch-icon.png", optimize=True)
 icon(192, rounded=True).save(OUT / "icon-192.png", optimize=True)
 icon(512, rounded=True).save(OUT / "icon-512.png", optimize=True)
 
-# Transparent-background favicons using the mark, for browser tabs.
+# Favicons: sprout mark on a white rounded tile so it stays visible on both
+# light and dark browser tabs.
+def favicon_tile(size: int) -> Image.Image:
+    scale = 4
+    S = size * scale
+    canvas = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(canvas)
+    draw.rounded_rectangle((0, 0, S - 1, S - 1), radius=int(S * 0.22), fill=(255, 255, 255, 255))
+    m = mark_p.copy()
+    inner = int(S * 0.76)
+    m.thumbnail((inner, inner), Image.LANCZOS)
+    canvas.alpha_composite(m, ((S - m.width) // 2, (S - m.height) // 2))
+    return canvas.resize((size, size), Image.LANCZOS)
+
+
 for size in (32, 48, 96):
-    m = mark_dark_p.copy()
-    m.thumbnail((int(size * 0.94), int(size * 0.94)), Image.LANCZOS)
-    canvas = Image.new("RGBA", (size, size), (0, 0, 0, 0))
-    canvas.alpha_composite(m, ((size - m.width) // 2, (size - m.height) // 2))
-    canvas.save(OUT / f"favicon-{size}.png", optimize=True)
+    favicon_tile(size).save(OUT / f"favicon-{size}.png", optimize=True)
 
 # Small SVG wrapper around the mark for favicon/icon metadata that wants SVG.
 mark_b64_img = mark_p.copy()
