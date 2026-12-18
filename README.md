@@ -143,6 +143,26 @@ app's local `Logo` component / metadata icon files. Shared apps use the
 light/dark pair (`dark:hidden` + `hidden dark:block`) so the logo stays legible
 in both themes.
 
+### Department badges
+
+`brand/departments/` contains the 9 circular Kavi department badges sliced
+from `source/kavi-departments-master.jpg` (512×512 transparent PNG + WebP):
+`admin`, `development`, `management`, `testing`, `marketing`, `recruitment`,
+`training`, `operations`, `general`. Regenerate with
+`python3 brand/build_department_badges.py`.
+
+Current per-website mapping (used as app icon/favicon and logo badge):
+
+| Badge | Used by |
+| --- | --- |
+| `development` | main site `kavisolutions.in` (navbar, footer, mobile menu, `icon.png`, `apple-icon.png`) |
+| `recruitment` | Career app (`/career`: Logo lockup, `icon.png`, `apple-icon.png`) |
+| `operations` | Survey app (`/survey`: headers, admin editor, `icon.png`, `apple-icon.png`) |
+| `admin` | Admin portal sign-in (`/admin`) |
+| `management`, `testing`, `marketing`, `training`, `general` | available in the shared library for matching department pages |
+
+Copy the needed badge files into each app's `public/brand/departments/`.
+
 ## Development
 
 ```bash
