@@ -1,0 +1,58 @@
+name: Deploy Kavi UI Staging
+
+on:
+  push:
+    branches: [test]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-kavi-ui-staging
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configure SSH
+        env:
+          DEPLOY_STAGING_HOST_KEY: ${{ secrets.DEPLOY_STAGING_HOST_KEY }}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "${{ secrets.DEPLOY_STAGING_SSH_KEY }}" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          if [ -z "$DEPLOY_STAGING_HOST_KEY" ]; then
+            echo "ERROR: DEPLOY_STAGING_HOST_KEY is required (known_hosts line for my-new-server-1)"
+            exit 1
+          fi
+          printf '%s\n' "$DEPLOY_STAGING_HOST_KEY" > ~/.ssh/known_hosts
+
+      - name: Deploy kavi-ui staging on server
+        env:
+          DEPLOY_STAGING_HOST: ${{ vars.DEPLOY_STAGING_HOST || '152.70.64.191' }}
+          DEPLOY_STAGING_USER: ${{ vars.DEPLOY_STAGING_USER || 'ubuntu' }}
+        run: |
+          set -euo pipefail
+          HOST="${DEPLOY_STAGING_HOST}"
+          USER="${DEPLOY_STAGING_USER}"
+          rsync -az --delete \
+            --exclude '.git' \
+            --exclude '.github' \
+            --exclude 'node_modules' \
+            --exclude 'dist' \
+            --exclude '.env' \
+            --exclude '.env.local' \
+            --exclude '.env.production' \
+            --exclude 'tsconfig.tsbuildinfo' \
+            -e "ssh -o IdentitiesOnly=yes" \
+            ./ "$USER@$HOST:/var/www/kavi-ui/"
+
+          ssh -o IdentitiesOnly=yes "$USER@$HOST" 'bash -s' <<'REMOTE'
+          set -euo pipefail
+          exec 9>/tmp/kavi-staging-deploy.lock
+          flock 9
+          cd /var/www/kavi-solutions-staging
+          DEPLOY_ENV=staging bash deploy/deploy.sh --no-pull
+          REMOTE
