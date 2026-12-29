@@ -1,0 +1,60 @@
+name: Deploy Kavi UI
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - '.github/**'
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-kavi-ui-main
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configure SSH
+        env:
+          DEPLOY_HOST_KEY: ${{ secrets.DEPLOY_HOST_KEY }}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "${{ secrets.DEPLOY_SSH_KEY }}" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          if [ -z "$DEPLOY_HOST_KEY" ]; then
+            echo "ERROR: DEPLOY_HOST_KEY is required (known_hosts line for the VPS)"
+            exit 1
+          fi
+          printf '%s\n' "$DEPLOY_HOST_KEY" > ~/.ssh/known_hosts
+
+      - name: Deploy kavi-ui on server
+        env:
+          DEPLOY_HOST: ${{ vars.DEPLOY_HOST || '129.225.126.53' }}
+          DEPLOY_USER: ${{ vars.DEPLOY_USER || 'ubuntu' }}
+        run: |
+          set -euo pipefail
+          HOST="${DEPLOY_HOST}"
+          USER="${DEPLOY_USER}"
+          rsync -az --delete \
+            --exclude '.git' \
+            --exclude '.github' \
+            --exclude 'node_modules' \
+            --exclude 'dist' \
+            --exclude '.env' \
+            --exclude '.env.local' \
+            --exclude '.env.production' \
+            --exclude 'tsconfig.tsbuildinfo' \
+            -e "ssh -o IdentitiesOnly=yes" \
+            ./ "$USER@$HOST:/var/www/kavi-ui/"
+
+          ssh -o IdentitiesOnly=yes "$USER@$HOST" 'bash -s' <<'REMOTE'
+          set -euo pipefail
+          exec 9>/tmp/kavi-deploy.lock
+          flock 9
+          cd /var/www/kavi-solutions
+          bash deploy/deploy.sh --no-pull
+          REMOTE
